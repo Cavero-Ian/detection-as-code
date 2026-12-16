@@ -20,6 +20,9 @@ jobs:
       - name: Lint YAML
         run: yamllint rules/ tests/cases.yml
 
+      - name: Check EVTX samples for leftover data
+        run: python scripts/scrub_evtx.py --check $(git ls-files '*.evtx')
+    
       - name: Validate Sigma rules
         run: sigma check rules/
 
